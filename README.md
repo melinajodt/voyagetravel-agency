@@ -10,7 +10,7 @@ This project was created to practice working with **AJAX** and **XMLHttpRequest*
 
 ## 🔗 Live Demo
 
-[View Live Demo](YOUR-LIVE-DEMO-LINK)
+[View Live Demo](https://melinajodt.github.io/voyagetravel-agency/)
 
 ## ✨ Features
 
