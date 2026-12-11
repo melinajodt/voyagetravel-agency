@@ -1,0 +1,8 @@
+
+<option value="tokyo">Tokyo</option>
+<option value="kyoto">Kyoto</option>
+<option value="osaka">Osaka</option>
+<option value="hiroshima">Hiroshima</option>
+<option value="yokohama">Yokohama</option>
+<option value="sapporo">Sapporo</option>
+<option value="nara">Nara</option>

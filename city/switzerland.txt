@@ -1,0 +1,8 @@
+
+<option value="zurich">Zurich</option>
+<option value="geneva">Geneva</option>
+<option value="lucerne">Lucerne</option>
+<option value="bern">Bern</option>
+<option value="interlaken">Interlaken</option>
+<option value="lausanne">Lausanne</option>
+<option value="zermatt">Zermatt</option>

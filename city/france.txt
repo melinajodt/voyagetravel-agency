@@ -1,0 +1,8 @@
+
+<option value="paris">Paris</option>
+<option value="nice">Nice</option>
+<option value="lyon">Lyon</option>
+<option value="marseille">Marseille</option>
+<option value="bordeaux">Bordeaux</option>
+<option value="cannes">Cannes</option>
+<option value="strasbourg">Strasbourg</option>

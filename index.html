@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Voyage | Explore The World</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            color: #fff;
+
+            background-image: url("img/tP9KATpqXx2WppErbxUzgnmqpMiPnfehXGqa_je0RTN5kZG6GlzhRWyupBJuN0VTcNqWoFZeI2-pmIlEEdaFiZkg-u_t1rxkK6Ti7EuvqLrx2aeSB2EWGURkNJKb9GkZP9-N7l2ydebVW4jc0Kwu-eaXtK8qRWNjBrfoJdxRUBGVYxALaBPw.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .overlay {
+            min-height: 100vh;
+            background: rgba(15, 18, 24, 0.72);
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            padding: 28px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .logo {
+            color: #fff;
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: #d9b879;
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+        }
+
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d9b879;
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            color: #fff;
+            border: 1px solid #d9b879;
+            padding: 11px 22px;
+            border-radius: 4px;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #d9b879;
+            color: #17191d;
+        }
+
+        /* MAIN */
+
+        .container {
+            width: 100%;
+            max-width: 1150px;
+            margin: auto;
+            padding: 90px 25px 30px;
+        }
+
+        .hero {
+            max-width: 650px;
+            margin-bottom: 45px;
+        }
+
+        .subtitle {
+            color: #d9b879;
+            font-size: 12px;
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.2;
+            margin: 20px 0;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: #d9b879;
+        }
+
+        .hero p {
+            color: #d0d0d0;
+            line-height: 1.9;
+            font-size: 15px;
+            max-width: 520px;
+        }
+
+        /* BOOKING CARD */
+
+        .booking-card {
+            max-width: 850px;
+            padding: 35px;
+            background: rgba(255,255,255,0.10);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 35px;
+        }
+
+        .card-label {
+            color: #d9b879;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .card-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            margin-top: 10px;
+        }
+
+        .plane-icon {
+            font-size: 35px;
+            color: #d9b879;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #ddd;
+        }
+
+        .form-group select {
+            width: 100%;
+            height: 55px;
+            padding: 0 18px;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 6px;
+            outline: none;
+            background: rgba(20,23,29,0.85);
+            color: #fff;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .form-group select:focus {
+            border-color: #d9b879;
+        }
+
+        .form-group select option {
+            background: #22252b;
+            color: #fff;
+        }
+
+        #city {
+            display: none;
+        }
+
+        #load {
+            color: #d9b879;
+            font-size: 13px;
+            font-weight: 500;
+            min-height: 20px;
+            margin-bottom: 15px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding-top: 25px;
+            margin-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            color: #aaa;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        /* ========== CREATIVE FOOTER ========== */
+
+        .creative-footer {
+            position: relative;
+            margin-top: 100px;
+            padding: 45px 20px 22px;
+            background: rgba(12, 14, 18, 0.55);
+            border-top: 1px solid rgba(217, 184, 121, 0.25);
+            backdrop-filter: blur(20px);
+        }
+
+        .footer-orbit {
+            width: 280px;
+            height: 230px;
+            margin: 0 auto 30px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* PROFILE */
+
+        .footer-center {
+            width: 110px;
+            height: 110px;
+            position: relative;
+            z-index: 5;
+            border-radius: 50%;
+            padding: 5px;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid #d9b879;
+            box-shadow: 0 0 30px rgba(217, 184, 121, 0.2);
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+
+        .footer-center img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .center-icon {
+            position: absolute;
+            top: -5px;
+            right: -7px;
+            width: 27px;
+            height: 27px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #d9b879;
+            color: #17191d;
+            font-size: 15px;
+            border: 2px solid #25252a;
+        }
+
+        /* SOCIAL LINKS */
+
+        .footer-links {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .social {
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #d9b879;
+            background: rgba(255,255,255,0.09);
+            border: 1px solid rgba(217,184,121,0.4);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            font-size: 16px;
+            font-weight: 800;
+            opacity: 0;
+            transform: scale(0.3);
+            transition:
+                opacity 0.4s ease,
+                transform 0.5s cubic-bezier(.22,1,.36,1),
+                background 0.3s ease,
+                color 0.3s ease;
+            pointer-events: auto;
+        }
+
+        .social small {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.7);
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #d9b879;
+            color: #17191d;
+            font-size: 10px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s ease;
+        }
+
+        .social:hover small {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .social:hover {
+            background: #d9b879;
+            color: #17191d;
+            border-color: #fff;
+            z-index: 10;
+        }
+
+        /* ORBIT POSITIONS */
+
+        .github {
+            top: 0;
+            left: 0;
+        }
+
+        .linkedin {
+            top: 0;
+            right: 0;
+        }
+
+        .instagram {
+            bottom: 0;
+            left: 0;
+        }
+
+        .email {
+            bottom: 0;
+            right: 0;
+        }
+
+        /* HOVER ANIMATION */
+
+        .footer-orbit:hover .footer-center,
+        .footer-orbit:focus-within .footer-center {
+            transform: scale(0.9);
+        }
+
+        .footer-orbit:hover .social,
+        .footer-orbit:focus-within .social {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .footer-orbit:hover .github,
+        .footer-orbit:focus-within .github {
+            transform: translate(-8px, -8px) scale(1);
+        }
+
+        .footer-orbit:hover .linkedin,
+        .footer-orbit:focus-within .linkedin {
+            transform: translate(8px, -8px) scale(1);
+        }
+
+        .footer-orbit:hover .instagram,
+        .footer-orbit:focus-within .instagram {
+            transform: translate(-8px, 8px) scale(1);
+        }
+
+        .footer-orbit:hover .email,
+        .footer-orbit:focus-within .email {
+            transform: translate(8px, 8px) scale(1);
+        }
+
+        /* CONNECT TEXT */
+
+        .footer-hint {
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: #d9b879;
+            transition: opacity 0.3s ease;
+        }
+
+        .footer-orbit:hover .footer-hint,
+        .footer-orbit:focus-within .footer-hint {
+            opacity: 0;
+        }
+
+        /* FOOTER BOTTOM */
+
+        .footer-bottom {
+            padding-top: 22px;
+            border-top: 1px solid rgba(217,184,121,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: #aaa;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        .footer-bottom b {
+            color: #d9b879;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 22px 5%;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .container {
+                padding-top: 65px;
+            }
+
+            .booking-card {
+                padding: 23px 18px;
+            }
+
+            .card-heading h2 {
+                font-size: 20px;
+            }
+
+            .card-footer {
+                flex-direction: column;
+                line-height: 1.8;
+            }
+
+            .nav-btn {
+                padding: 9px 13px;
+                font-size: 11px;
+            }
+
+            .creative-footer {
+                margin-top: 65px;
+                padding: 35px 20px 18px;
+            }
+
+            .footer-orbit {
+                width: 250px;
+                height: 210px;
+            }
+
+            .footer-center {
+                width: 100px;
+                height: 100px;
+            }
+
+            .footer-bottom {
+                justify-content: center;
+                text-align: center;
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .creative-footer *,
+            .creative-footer *::before,
+            .creative-footer *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="overlay">
+
+        <header class="navbar">
+
+            <a href="#" class="logo">VOYAGE<span>.</span></a>
+
+            <nav>
+                <a href="#">Home</a>
+                <a href="#">Destinations</a>
+                <a href="#">About</a>
+            </nav>
+
+            <a href="#" class="nav-btn">Explore More</a>
+
+        </header>
+
+        <main class="container">
+
+            <section class="hero">
+
+                <span class="subtitle">DISCOVER THE WORLD</span>
+
+                <h1>
+                    Your Next Journey
+                    <span>Starts Here.</span>
+                </h1>
+
+                <p>
+                    Explore beautiful destinations around the world.
+                    Choose your country and discover your next adventure.
+                </p>
+
+            </section>
+
+            <section class="booking-card">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="card-label">TRAVEL DESTINATIONS</span>
+                        <h2>Where would you like to go?</h2>
+                    </div>
+
+                    <span class="plane-icon">✈</span>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="state">SELECT YOUR COUNTRY</label>
+
+                    <select id="state">
+
+                        <option value="" selected disabled>
+                            Choose a country
+                        </option>
+
+                        <option value="usa">🇺🇸 United States</option>
+                        <option value="france">🇫🇷 France</option>
+                        <option value="italy">🇮🇹 Italy</option>
+                        <option value="japan">🇯🇵 Japan</option>
+                        <option value="uk">🇬🇧 United Kingdom</option>
+                        <option value="switzerland">🇨🇭 Switzerland</option>
+                        <option value="spain">🇪🇸 Spain</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="city">SELECT YOUR CITY</label>
+
+                    <select id="city">
+
+                        <option value="" selected disabled>
+                            Choose a country first
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <h3 id="load"></h3>
+
+                <div class="card-footer">
+
+                    <span>YOUR JOURNEY BEGINS WITH ONE CLICK.</span>
+
+                    <span>✦ VOYAGE TRAVEL</span>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- CREATIVE FOOTER -->
+
+        <footer class="creative-footer">
+
+            <div class="footer-orbit">
+
+                <div class="footer-center">
+                    <img src="img/ACD32D5D-8F09-47E6-A12C-DBC74E0AD4D1.png.jpeg" alt="Melina">
+                    <span class="center-icon">✦</span>
+                </div>
+
+                <div class="footer-links">
+
+                    <a href="https://github.com/melinajdt"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social github"
+                       aria-label="GitHub">
+                        <span>GH</span>
+                        <small>GitHub</small>
+                    </a>
+
+                    <a href="https://linkedin.com/in/melinajodt"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social linkedin"
+                       aria-label="LinkedIn">
+                        <span>in</span>
+                        <small>LinkedIn</small>
+                    </a>
+
+                    <a href="https://instagram.com/developer_melina"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="social instagram"
+                       aria-label="Instagram">
+                        <span>◎</span>
+                        <small>Instagram</small>
+                    </a>
+
+                    <a href="mailto:melinajdt@gmail.com"
+                       class="social email"
+                       aria-label="Email">
+                        <span>@</span>
+                        <small>Email</small>
+                    </a>
+
+                </div>
+
+                <div class="footer-hint">CONNECT</div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 VOYAGE</span>
+                <span>Made with <b>♥</b> by Melina</span>
+            </div>
+
+        </footer>
+
+    </div>
+
+    <script>
+        const load = document.getElementById('load');
+        const _state = document.getElementById('state');
+        const _city = document.getElementById('city');
+
+        _state.addEventListener('change', (e) => {
+
+            let temp = e.target.value;
+
+            _city.style.display = 'block';
+
+            // Reset city options while loading
+            _city.innerHTML = `
+                <option value="" selected disabled>
+                    Loading cities...
+                </option>
+            `;
+
+            const xhr = new XMLHttpRequest();
+
+            xhr.onreadystatechange = function () {
+
+                if (this.readyState === 4) {
+
+                    if (this.status === 200) {
+                        _city.innerHTML = this.responseText;
+                        load.innerText = '';
+                    } else {
+                        load.innerText = 'Could not load cities. Please try again.';
+                    }
+
+                } else {
+                    load.innerText = 'Loading...';
+                }
+
+            };
+
+            switch (temp) {
+                case 'usa':
+                    xhr.open('get', 'city/usa.txt');
+                    break;
+
+                case 'france':
+                    xhr.open('get', 'city/france.txt');
+                    break;
+
+                case 'italy':
+                    xhr.open('get', 'city/italy.txt');
+                    break;
+
+                case 'japan':
+                    xhr.open('get', 'city/japan.txt');
+                    break;
+
+                case 'uk':
+                    xhr.open('get', 'city/uk.txt');
+                    break;
+
+                case 'switzerland':
+                    xhr.open('get', 'city/switzerland.txt');
+                    break;
+
+                case 'spain':
+                    xhr.open('get', 'city/spain.txt');
+                    break;
+            }
+
+            xhr.send();
+
+        });
+    </script>
+
+</body>
+</html>

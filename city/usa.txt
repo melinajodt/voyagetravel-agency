@@ -1,0 +1,8 @@
+
+<option value="new-york">New York</option>
+<option value="los-angeles">Los Angeles</option>
+<option value="san-francisco">San Francisco</option>
+<option value="miami">Miami</option>
+<option value="chicago">Chicago</option>
+<option value="las-vegas">Las Vegas</option>
+<option value="washington">Washington DC</option>

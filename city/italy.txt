@@ -1,0 +1,8 @@
+
+<option value="rome">Rome</option>
+<option value="venice">Venice</option>
+<option value="florence">Florence</option>
+<option value="milan">Milan</option>
+<option value="naples">Naples</option>
+<option value="verona">Verona</option>
+<option value="amalfi">Amalfi</option>

@@ -1,0 +1,8 @@
+
+<option value="barcelona">Barcelona</option>
+<option value="madrid">Madrid</option>
+<option value="seville">Seville</option>
+<option value="valencia">Valencia</option>
+<option value="malaga">Malaga</option>
+<option value="granada">Granada</option>
+<option value="ibiza">Ibiza</option>

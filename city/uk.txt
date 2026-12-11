@@ -1,0 +1,8 @@
+
+<option value="london">London</option>
+<option value="manchester">Manchester</option>
+<option value="liverpool">Liverpool</option>
+<option value="edinburgh">Edinburgh</option>
+<option value="oxford">Oxford</option>
+<option value="cambridge">Cambridge</option>
+<option value="brighton">Brighton</option>
